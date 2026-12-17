@@ -1,0 +1,20 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Dumbbell, Plus } from 'lucide-react'
+import { faqs } from '../data/site'
+import { images } from '../data/images'
+export function usePageMeta(title, desc){ useEffect(()=>{ document.title=`${title} | FitNest (Concept)`; document.querySelector('meta[name=description]').content=desc },[title,desc]) }
+export const Container = ({children,className=''}) => <div className={`mx-auto max-w-6xl px-5 ${className}`}>{children}</div>
+export const Button = ({to,children,className=''}) => <Link to={to} className={`inline-block rounded-full bg-gradient-to-r from-lime to-hot px-6 py-3 font-semibold text-ink shadow-lg shadow-lime/20 transition hover:scale-105 ${className}`}>{children}</Link>
+export function Reveal({children,className=''}){ const r=useRef(); const [on,set]=useState(false)
+ useEffect(()=>{ const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){set(true);o.disconnect()}}); o.observe(r.current); return ()=>o.disconnect() },[])
+ return <div ref={r} className={`reveal ${on?'in':''} ${className}`}>{children}</div> }
+export const Section = ({title,children,tone=''}) => <section className={`py-16 md:py-24 ${tone}`}><Container><Reveal>{title&&<h2 className="mb-8 text-4xl md:text-5xl">{title}</h2>}{children}</Reveal></Container></section>
+export { PageHero as PageHead } from './kit'
+export function ImageSlot({img,className='',priority=false}){ return img.src ? <img src={img.src} alt={img.alt} loading={priority?'eager':'lazy'} decoding="async" width="1200" height="900" className={`block h-auto w-full rounded-3xl object-cover transition duration-500 hover:scale-105 ${className}`}/> :
+ <div role="img" aria-label={img.alt} className={`ph flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 rounded-3xl p-3 text-center text-white ${className}`}><Dumbbell size={48} className="text-lime"/><span className="text-sm">{img.alt}</span></div> }
+export const FAQ = ({items=faqs}) => <div className="space-y-3">{items.map(([q,a])=><details key={q} className="group rounded-2xl bg-coal p-5 text-white"><summary className="flex cursor-pointer list-none justify-between font-semibold">{q}<Plus className="shrink-0 transition group-open:rotate-45"/></summary><p className="mt-3 text-mist">{a}</p></details>)}</div>
+export const ProgramCard = ({p,i}) => <article className={`card border-t-4 ${i%2?'border-t-hot':'border-t-lime'}`}><ImageSlot img={images[`p-${p.name.toLowerCase().replace(/ /g,'-')}`]} className="mb-4"/><Dumbbell className={i%2?'text-hot':'text-lime'}/><h3 className="mt-4 text-2xl">{p.name}</h3><p className="mt-2 text-mist">{p.text}</p><p className="mt-3 text-sm">For: {p.who}<br/>Style: {p.style}<br/>Level: {p.level}</p><Link className="mt-4 inline-block py-2 font-semibold text-lime underline" to={`/contact?program=${p.name}`}>Book a Trial</Link></article>
+export const PlanCard = ({plan,period,hot}) => <article className={`card ${hot?'!border-lime shadow-xl shadow-lime/20':''}`}><h3 className="text-2xl">{plan.name}{hot&&<span className="ml-2 text-sm text-lime">Best value</span>}</h3><p className="mt-3 font-display text-4xl">₹{plan[period]}<span className="font-body text-sm text-mist"> / {period==='monthly'?'month':'quarter'}</span></p><ul className="my-5 space-y-1 text-mist">{plan.features.map(f=><li key={f}>✓ {f}</li>)}</ul><Button to="/contact">Join Now</Button></article>
+export const TrainerCard = ({t:[name,skill,bio]}) => <article className="card"><ImageSlot img={images[`t-${name.toLowerCase()}`]} className="!aspect-[3/4]"/><h3 className="mt-4 text-2xl">{name}</h3><p className="text-hot">{skill}</p><p className="mt-2 text-mist">{bio}</p><p className="mt-3 text-xs text-mist">Sample profile</p></article>
+export const CTASection = () => <section className="band py-20 text-center text-ink"><Container><h2 className="text-4xl md:text-6xl">Your first step starts here.</h2><Link to="/contact" className="mt-6 inline-block rounded-full bg-ink px-7 py-3 font-semibold text-white">Book a Free Trial</Link></Container></section>

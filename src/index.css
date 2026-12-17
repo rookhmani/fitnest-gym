@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-ink text-white font-body}
+h1,h2,h3{@apply font-display uppercase leading-tight}
+:focus-visible{outline:3px solid #FF6B2C;outline-offset:3px}
+.field{@apply mt-1 w-full rounded-xl border border-white/20 bg-ink p-3}
+.card{@apply rounded-3xl border border-white/10 bg-coal p-6 text-white transition hover:-translate-y-1}
+.stripes{background-image:repeating-linear-gradient(135deg,#ffffff0a 0 2px,transparent 2px 18px)}
+.reveal{opacity:0;transform:translateY(20px);transition:.6s}
+.reveal.in{opacity:1;transform:none}
+.page{animation:fade .4s}
+.ticker{animation:tick 22s linear infinite}
+.band{background:linear-gradient(90deg,#C6F135,#FF6B2C,#C6F135);background-size:200%;animation:shift 8s linear infinite}
+@keyframes fade{from{opacity:0}}
+@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes shift{to{background-position:200%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+h1{font-size:clamp(3rem,9vw,7rem)!important;line-height:.95!important}
+.glass{@apply border border-white/10 bg-white/5 backdrop-blur-md}
+.glow{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(300px at var(--x,-999px) var(--y,-999px),#c6f13518,transparent)}
+.shine{position:relative;overflow:hidden}
+.shine::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(110deg,transparent 30%,#fff9,transparent 70%);transition:transform .6s}
+.shine:hover::after{transform:translateX(100%)}
+.reverse{animation-direction:reverse}
+.outline-text{-webkit-text-stroke:1px #ffffff30;color:transparent}
+.float{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+.bg-graphite{background-color:#1A1A22}
+.glow-frame{overflow:hidden;padding:6px;border-radius:2rem;background:linear-gradient(135deg,#C6F135,#FF6B2C);box-shadow:0 0 60px #c6f13555}
+.offset-frame{position:relative;isolation:isolate;border-radius:1.5rem}
+.offset-frame::before{content:"";position:absolute;inset:0;border:2px solid #C6F135;border-radius:1.5rem;transform:translate(10px,10px);z-index:-1}
+.ph{background:radial-gradient(#ffffff30 1px,transparent 1px) 0 0/16px 16px,linear-gradient(120deg,#101015,#1A1A22,#3b4a12,#101015);background-size:16px 16px,300% 300%;animation:ph 8s ease infinite}
+@keyframes ph{50%{background-position:0 0,100% 100%}}
